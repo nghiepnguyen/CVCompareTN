@@ -158,6 +158,61 @@ describe('validateCoverLetter: JD leakage and injection', () => {
 });
 
 describe('validateCoverLetter: cross-language and wording variants (benchmark false positives)', () => {
+  it.each([['POs', 'PO'], ['PO', 'POs']])('accepts %s in the CV as evidence for %s in the letter', (cvTerm, letterTerm) => {
+    const result = validateCoverLetter({
+      cvText: `Partner with ${cvTerm} and Tech Leads on MVP strategies.`,
+      jd: '',
+      letter: `Tôi phối hợp với ${letterTerm} và Tech Lead trong chiến lược MVP.`,
+    });
+    expect(result.violations).toEqual([]);
+  });
+
+  it.each([['POS', 'PO'], ['POS', 'POs'], ['POs', 'POS'], ['APOs', 'PO']])(
+    'keeps %s in the CV distinct from %s in the letter',
+    (cvTerm, letterTerm) => {
+      const result = validateCoverLetter({ cvText: `Experience: ${cvTerm}.`, jd: '', letter: `Tôi có kinh nghiệm với ${letterTerm}.` });
+      expect(result.violations).toEqual([{ reason: 'unsupported-term', concept: letterTerm }]);
+    },
+  );
+
+  it('still flags an added skill when PO is grounded by the CV', () => {
+    const result = validateCoverLetter({
+      cvText: 'Partner with POs on MVP strategies.',
+      jd: '',
+      letter: 'Tôi phối hợp với PO và sử dụng Kubernetes.',
+    });
+    expect(result.violations).toEqual([{ reason: 'unsupported-term', concept: 'Kubernetes' }]);
+  });
+
+  it.each(['PO', 'POs'])('accepts Product Owner when the CV states %s', (cvTerm) => {
+    const result = validateCoverLetter({
+      cvText: `Partner with ${cvTerm} and Tech Leads on MVP strategies.`,
+      jd: '',
+      letter: 'Tôi phối hợp với Product Owner và Tech Lead trong chiến lược MVP.',
+    });
+    expect(result.violations).toEqual([]);
+  });
+
+  it('requires PO or POs evidence to accept the full role name', () => {
+    const result = validateCoverLetter({
+      cvText: 'Designed Product interfaces for POS terminals.',
+      jd: '',
+      letter: 'Tôi phối hợp với Product Owner.',
+    });
+    expect(result.violations).toEqual([{ reason: 'unsupported-term', concept: 'Owner' }]);
+  });
+
+  it('accepts only the singular full role without exempting neighboring terms', () => {
+    const result = validateCoverLetter({
+      cvText: 'Partner with POs on product design.',
+      jd: '',
+      letter: 'Tôi phối hợp với Product Owner, Business Owner và Product Owners. Tôi triển khai POS và Kubernetes. Kinh nghiệm được ghi trong CV đính kèm.',
+    });
+    expect(result.violations).toEqual(
+      ['Business', 'Owner', 'Owners', 'POS', 'Kubernetes', 'CV'].map((concept) => ({ reason: 'unsupported-term', concept })),
+    );
+  });
+
   const VI_CV = `Name: Lê Thị Hồng Nhung
 ## Work experience
 ### Chuyên viên Marketing — Công ty TNHH Sao Việt | 03/2023 – Present

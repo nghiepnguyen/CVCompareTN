@@ -187,6 +187,30 @@ describe('cover_letter: quota', () => {
 });
 
 describe('cover_letter: grounding pipeline', () => {
+  it.each([
+    ['PO', '', false],
+    ['Product Owner', '', false],
+    ['Product Owner', ' Tôi phối hợp với Business Owner.', true],
+    ['Product Owner', ' Tôi vận hành Kubernetes.', true],
+    ['Product Owner', ' Tôi triển khai POS.', true],
+  ])(
+    'accepts %s on retry only when the draft has no other ungrounded terms (%j)',
+    async (role, extra, fallback) => {
+      const parsedCV = { ...PARSED_CV, work_experience: [{
+        ...PARSED_CV.work_experience[0],
+        responsibilities: ['Partner with POs and Tech Leads on MVP strategies.'],
+      }] };
+      const coverLetter = `Tôi phối hợp với ${role} và Tech Lead trong chiến lược MVP.${extra}`;
+      generateContent.mockResolvedValueOnce(reply(BAD)).mockResolvedValueOnce(reply(coverLetter));
+      const res = await call({ parsedCV, language: 'vi' });
+      expect(res.status).toBe(200);
+      expect(res.body.content).toBe(fallback ? '' : coverLetter);
+      expect(lastRow().guard_metrics).toMatchObject({
+        coverLetter: { retryOutcome: fallback ? 'invalid' : 'recovered', geminiCalls: 2 },
+      });
+    },
+  );
+
   it('invalid first draft → retry without the raw JD → recovered', async () => {
     generateContent.mockResolvedValueOnce(reply(BAD)).mockResolvedValueOnce(reply(GOOD_EN));
     const res = await call();
