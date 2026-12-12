@@ -425,7 +425,13 @@ export function validateCoverLetter({
   }
   const cv = canonicalText(cvText);
   // Greeting and cross-language equivalents only exempt the term check below.
+  // POs (product owners) and POS (point of sale) need case-sensitive evidence.
+  const hasProductOwner = /(?<![\p{L}\p{N}])POs?(?![\p{L}\p{N}])/u.test(cvText);
+  const hasPointOfSale = /(?<![\p{L}\p{N}])POS(?![\p{L}\p{N}])/u.test(cvText);
   let termText = text.replace(GREETING, ' ');
+  if (hasProductOwner) {
+    termText = termText.replace(/(?<![\p{L}\p{N}])Product[ \t]+Owner(?![\p{L}\p{N}])/giu, 'PO');
+  }
   for (const group of EQUIVALENTS) {
     if (!group.some((phrase) => containsPhrase(cv, phrase))) continue;
     for (const phrase of group) {
@@ -461,7 +467,10 @@ export function validateCoverLetter({
       if (i === 0 && plainCapitalized) return;
       // "React-based", "SEO-friendly": only the capitalized parts are terms.
       for (const part of w.includes('-') ? w.split('-').filter((x) => /\p{Lu}/u.test(x)) : [w]) {
-        if (LETTER_WORDS.has(part.toLowerCase()) || containsPhrase(cv, part)) continue;
+        const supported = part === 'PO' || part === 'POs'
+          ? hasProductOwner
+          : part === 'POS' ? hasPointOfSale : containsPhrase(cv, part);
+        if (LETTER_WORDS.has(part.toLowerCase()) || supported) continue;
         add('unsupported-term', part);
       }
     });
