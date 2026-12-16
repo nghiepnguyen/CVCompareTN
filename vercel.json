@@ -71,6 +71,36 @@
   },
   "redirects": [
     {
+      "source": "/go/li-01",
+      "destination": "/vi/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=cvfit_linkedin_2w&utm_content=design-system",
+      "permanent": false
+    },
+    {
+      "source": "/go/li-02",
+      "destination": "/vi/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=cvfit_linkedin_2w&utm_content=phong-van",
+      "permanent": false
+    },
+    {
+      "source": "/go/li-03",
+      "destination": "/vi/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=cvfit_linkedin_2w&utm_content=doi-chieu",
+      "permanent": false
+    },
+    {
+      "source": "/go/li-04",
+      "destination": "/vi/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=cvfit_linkedin_2w&utm_content=hai-jd",
+      "permanent": false
+    },
+    {
+      "source": "/go/li-05",
+      "destination": "/vi/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=cvfit_linkedin_2w&utm_content=so-lieu",
+      "permanent": false
+    },
+    {
+      "source": "/go/li-06",
+      "destination": "/vi/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=cvfit_linkedin_2w&utm_content=doc-jd",
+      "permanent": false
+    },
+    {
       "source": "/go/cv-01",
       "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d01",
       "permanent": false
