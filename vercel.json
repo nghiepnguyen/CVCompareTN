@@ -71,6 +71,11 @@
   },
   "redirects": [
     {
+      "source": "/go/cv-jd",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_jd_creative_test&utm_content=poster_01",
+      "permanent": false
+    },
+    {
       "source": "/privacy",
       "destination": "/vi/privacy",
       "permanent": true
