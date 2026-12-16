@@ -71,6 +71,46 @@
   },
   "redirects": [
     {
+      "source": "/go/cv-01",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d01",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-03",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d03",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-05",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d05",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-07",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d07",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-08",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d08",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-10",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d10",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-12",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d12",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-14",
+      "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_14_ngay&utm_content=d14",
+      "permanent": false
+    },
+    {
       "source": "/go/cv-jd",
       "destination": "/vi/?utm_source=facebook&utm_medium=organic_social&utm_campaign=cv_jd_creative_test&utm_content=poster_01",
       "permanent": false
