@@ -152,7 +152,7 @@ export function AboutPage({ onBack }: { onBack: () => void }) {
           iconColor="text-accent"
           title={t.aboutMissionTitle}
           body={t.aboutMissionBody}
-          stat={{ value: '100%', label: 'Miễn phí' }}
+          stat={{ value: '5 lượt', label: 'Miễn phí mỗi tháng' }}
         />
 
         <SectionCard
