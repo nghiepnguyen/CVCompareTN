@@ -23,8 +23,8 @@ const SEO: Record<string, RouteSeo> = {
   '/': {
     titleVi: 'cvFit - Phân Tích CV & So Khớp JD Bằng AI | Kiểm Tra ATS Miễn Phí',
     titleEn: 'cvFit - AI CV Analyzer & ATS Resume Checker | Match CV to Jobs Free',
-    descVi: 'Tải CV lên, so sánh với JD bất kỳ. Nhận điểm tương thích ATS, phân tích kỹ năng còn thiếu, gợi ý tối ưu CV và điểm mức độ phù hợp CV–JD. Miễn phí 100%.',
-    descEn: 'Upload your CV, compare with any JD. Get ATS compatibility score, skill gap analysis, CV optimization tips & a CV–JD match score. 100% free.',
+    descVi: 'Tải CV lên, so sánh với JD bất kỳ. Nhận điểm tương thích ATS, phân tích kỹ năng còn thiếu, gợi ý tối ưu CV và điểm mức độ phù hợp CV–JD. Miễn phí 5 lượt mỗi tháng.',
+    descEn: 'Upload your CV, compare with any JD. Get ATS compatibility score, skill gap analysis, CV optimization tips & a CV–JD match score. 5 free analyses a month.',
     kwVi: 'phân tích CV, tối ưu CV, so sánh CV với JD, kiểm tra CV ATS, cvfit, công cụ so sánh CV, cải thiện CV cho ATS, AI phân tích CV',
     kwEn: 'CV analysis, CV optimization, CV vs JD comparison, ATS resume checker, AI CV analyzer, cvfit, resume scanner, ATS score, skill gap',
   },
@@ -82,7 +82,7 @@ const FAQ_VI = [
   { q: 'Dữ liệu của tôi có được bảo mật không?', a: 'Chúng tôi hiểu rằng CV chứa nhiều thông tin cá nhân nhạy cảm. Dữ liệu được mã hóa khi truyền qua HTTPS/TLS. Tệp tải lên tạm thời được xóa sau khi trích xuất xong. Lịch sử phân tích của gói Miễn phí tự động xóa sau 7 ngày; với gói trả phí, lịch sử được giữ cho đến khi bạn tự xóa hoặc xóa tài khoản. Chúng tôi không bán dữ liệu và chỉ chia sẻ với các nhà cung cấp cần thiết để vận hành dịch vụ, như nêu trong Chính sách bảo mật.' },
   { q: 'Hệ thống hỗ trợ những định dạng file nào?', a: 'Công cụ hỗ trợ PDF (.pdf), Word (.docx) và file hình ảnh (JPG, PNG). Khuyến khích dùng PDF để AI phân tích chính xác nhất về bố cục và khả năng đọc của ATS.' },
   { q: 'Làm sao để biết CV của tôi đã chuẩn ATS chưa?', a: 'Sau khi quét, hệ thống sẽ trả về Báo cáo ATS chi tiết. CV được coi là chuẩn ATS khi đạt Matching Score trên 80%, không chứa yếu tố gây nhiễu Robot, và chứa đầy đủ từ khóa quan trọng từ JD.' },
-  { q: 'Tôi có thể sử dụng công cụ này miễn phí không?', a: 'Có! Chúng tôi cung cấp phân tích chuyên sâu hoàn toàn miễn phí cho người dùng mới để bạn trải nghiệm sức mạnh của AI.' },
+  { q: 'Tôi có thể sử dụng công cụ này miễn phí không?', a: 'Có. Tài khoản miễn phí có 5 lượt phân tích mỗi tháng, mỗi lượt một CV. Muốn tải CV đã tối ưu thì nâng lên gói Pro.' },
   { q: 'Điểm Matching Score có đảm bảo nhận được lịch phỏng vấn?', a: 'Matching Score cao giúp CV của bạn vượt qua các bộ lọc tự động và gây ấn tượng mạnh với nhà tuyển dụng. Tuy nhiên, việc nhận được lời mời phỏng vấn còn phụ thuộc vào thái độ và cách bạn thể hiện. Công cụ của chúng tôi đóng vai trò trợ lý đắc lực để đảm bảo hồ sơ của bạn luôn ở trạng thái hoàn hảo nhất.' },
 ];
 
@@ -90,7 +90,7 @@ const FAQ_EN = [
   { q: 'Is my data secure?', a: 'We understand that CVs contain sensitive personal information. Data is encrypted in transit over HTTPS/TLS. Temporary uploads are deleted after text extraction. Free-plan analysis history is deleted automatically after 7 days; on paid plans it is kept until you delete it or delete your account. We do not sell your data and share it only with the service providers needed to run the service, as listed in our Privacy Policy.' },
   { q: 'What file formats are supported?', a: 'PDF (.pdf), Word (.docx), and images (JPG, PNG). We recommend PDF for the most accurate layout and ATS readability analysis.' },
   { q: 'How do I know if my CV is ATS-ready?', a: "After scanning, you'll receive a detailed ATS Report. Your CV is ATS-ready when it scores above 80%, contains no robot-confusing elements, and includes all key JD keywords." },
-  { q: 'Can I use this tool for free?', a: 'Yes! We offer in-depth analysis completely free for new users to experience the power of AI.' },
+  { q: 'Can I use this tool for free?', a: 'Yes. A free account includes 5 analyses a month, one CV per analysis. To download the optimized CV, upgrade to Pro.' },
   { q: 'Does a high Matching Score guarantee an interview?', a: 'A high Matching Score helps your CV pass automated filters and impress recruiters. However, getting an interview also depends on your attitude and presentation. Our tool ensures your profile is always in its best shape.' },
 ];
 

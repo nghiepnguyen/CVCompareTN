@@ -13,8 +13,8 @@ export const landing = {
     en: 'Start Now!',
   },
   heroSub: {
-    vi: 'Miễn phí 100% • Kết quả trong vòng vài giây',
-    en: '100% Free • Results in seconds',
+    vi: 'Miễn phí 5 lượt mỗi tháng • Kết quả trong vòng vài giây',
+    en: '5 free analyses a month • Results in seconds',
   },
   whyTitle: {
     vi: 'Giải pháp thông minh với công nghệ đột phá',
@@ -237,8 +237,8 @@ export const landing = {
     en: "Analyze my CV now",
   },
   ctaSub: {
-    vi: "Miễn phí 100% • Kết quả trong vòng vài giây",
-    en: "100% Free • Results in seconds",
+    vi: "Miễn phí 5 lượt mỗi tháng • Kết quả trong vòng vài giây",
+    en: "5 free analyses a month • Results in seconds",
   },
   trustedBy: {
     vi: "Được tin dùng bởi các chuyên gia hàng đầu",
@@ -496,7 +496,7 @@ export const landing = {
       },
       {
         q: "Tôi có thể sử dụng công cụ này miễn phí không?",
-        a: "Có! Chúng tôi cung cấp phân tích chuyên sâu hoàn toàn miễn phí cho người dùng mới để bạn trải nghiệm sức mạnh của AI."
+        a: "Có. Tài khoản miễn phí có 5 lượt phân tích mỗi tháng, mỗi lượt một CV. Muốn tải CV đã tối ưu thì nâng lên gói Pro."
       },
       {
         q: "Điểm số Matching Score có đảm bảo tôi sẽ nhận được lịch phỏng vấn?",
@@ -518,7 +518,7 @@ export const landing = {
       },
       {
         q: "Can I use this tool for free?",
-        a: "Yes! We provide in-depth analysis completely free for new users so you can experience the power of AI."
+        a: "Yes. A free account includes 5 analyses a month, one CV per analysis. To download the optimized CV, upgrade to Pro."
       },
       {
         q: "Does a high Matching Score guarantee an interview?",
